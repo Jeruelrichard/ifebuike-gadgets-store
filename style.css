@@ -733,7 +733,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   CATALOG SECTION
+   CATALOG SECTION (STUDIO PRODUCT IMAGES)
    ========================================================================== */
 .catalog-section {
   background-color: var(--bg-page);
@@ -819,19 +819,27 @@ h1, h2, h3, h4 {
   z-index: 2;
 }
 
-.product-icon-display {
-  height: 160px;
+.product-image-wrap {
+  height: 190px;
+  background: #f8fafc;
+  overflow: hidden;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3.5rem;
   border-bottom: 1px solid var(--border-light);
 }
 
-.red-theme { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); color: var(--brand-red); }
-.dark-theme { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); color: var(--brand-navy); }
-.green-theme { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); color: #16a34a; }
-.orange-theme { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); color: #ea580c; }
+.product-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.product-card:hover .product-image-wrap img {
+  transform: scale(1.06);
+}
 
 .product-content {
   padding: 1.4rem;
@@ -932,7 +940,7 @@ h1, h2, h3, h4 {
 
 /* ==========================================================================
    SERVICES & REPAIR SECTION
-   ========================================================================== */
+   ========================================================================= */
 .services-section {
   background-color: #ffffff;
   border-top: 1px solid var(--border-light);
@@ -1040,65 +1048,10 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   STORE SHELF BANNER & 5.0★ REVIEWS
+   5.0★ GOOGLE REVIEWS SECTION
    ========================================================================== */
 .reviews-section {
   background-color: var(--bg-page);
-}
-
-.store-shelf-banner {
-  background: #ffffff;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 2.5rem;
-  overflow: hidden;
-  align-items: center;
-  margin-bottom: 4rem;
-  box-shadow: var(--shadow-md);
-}
-
-.shelf-banner-img-wrap {
-  height: 100%;
-  min-height: 320px;
-}
-
-.shelf-banner-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.shelf-banner-content {
-  padding: 2.5rem 2.5rem 2.5rem 0;
-}
-
-.shelf-banner-content h3 {
-  font-size: 1.65rem;
-  color: var(--brand-navy);
-  margin-bottom: 0.85rem;
-}
-
-.shelf-banner-content p {
-  color: var(--text-secondary);
-  font-size: 1.02rem;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-
-.shelf-mini-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  font-weight: 700;
-  color: var(--brand-navy);
-  font-size: 0.92rem;
-}
-
-.shelf-mini-stats i {
-  color: var(--accent-emerald);
-  margin-right: 0.35rem;
 }
 
 .google-badge-header {
@@ -1238,7 +1191,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   STORE LOCATION SECTION
+   STORE LOCATION SECTION (BALANCED WITH SHOWROOM PHOTO)
    ========================================================================== */
 .location-section {
   background-color: #ffffff;
@@ -1249,11 +1202,17 @@ h1, h2, h3, h4 {
   background: #ffffff;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 3rem;
+  padding: 2.5rem;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 3rem;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
   box-shadow: var(--shadow-lg);
+  align-items: stretch;
+}
+
+.store-info-col {
+  display: flex;
+  flex-direction: column;
 }
 
 .store-pill {
@@ -1267,6 +1226,7 @@ h1, h2, h3, h4 {
   background: var(--brand-red-light);
   color: var(--brand-red);
   margin-bottom: 0.75rem;
+  width: fit-content;
 }
 
 .store-title {
@@ -1341,52 +1301,57 @@ h1, h2, h3, h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  margin-top: auto;
 }
 
-.store-perks-col {
-  background: var(--bg-surface-secondary);
-  border: 1px solid var(--border-light);
+.store-photo-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.store-showroom-frame {
+  position: relative;
+  height: 100%;
+  min-height: 400px;
   border-radius: var(--radius-md);
-  padding: 2rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+.store-showroom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.showroom-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.95) 100%);
+  padding: 2rem 1.5rem 1.25rem;
+  color: #ffffff;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
 }
 
-.store-perks-col h4 {
-  font-size: 1.15rem;
-  color: var(--brand-navy);
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border-light);
+.showroom-caption i {
+  font-size: 1.5rem;
+  color: var(--brand-red);
 }
 
-.perks-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.perk-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.perk-item i {
-  color: var(--accent-emerald);
-  font-size: 1.1rem;
-  margin-top: 0.2rem;
-}
-
-.perk-item strong {
+.showroom-caption strong {
   display: block;
-  font-size: 0.92rem;
-  color: var(--brand-navy);
+  font-size: 0.95rem;
+  color: #ffffff;
 }
 
-.perk-item p {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
+.showroom-caption span {
+  font-size: 0.8rem;
+  color: #cbd5e1;
 }
 
 /* ==========================================================================
@@ -1681,11 +1646,8 @@ h1, h2, h3, h4 {
   .store-details-card {
     grid-template-columns: 1fr;
   }
-  .store-shelf-banner {
-    grid-template-columns: 1fr;
-  }
-  .shelf-banner-content {
-    padding: 0 2rem 2rem 2rem;
+  .store-showroom-frame {
+    min-height: 300px;
   }
 }
 
@@ -1799,7 +1761,7 @@ h1, h2, h3, h4 {
     align-items: flex-start;
   }
   .store-details-card {
-    padding: 1.75rem;
+    padding: 1.5rem;
   }
   .store-meta-grid {
     grid-template-columns: 1fr;
